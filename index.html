@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NarasiGaming × Mahjong Ways | Situs Kita Bersama</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fontsource-poppins@4.5.0/index.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fontsource-orbitron@4.5.0/index.css">
+    <style>
+        @import url('https://cdn.jsdelivr.net/npm/fontsource-poppins@4.5.0/latin-400-normal.css');
+        @import url('https://cdn.jsdelivr.net/npm/fontsource-poppins@4.5.0/latin-600-normal.css');
+        @import url('https://cdn.jsdelivr.net/npm/fontsource-poppins@4.5.0/latin-700-normal.css');
+        @import url('https://cdn.jsdelivr.net/npm/fontsource-poppins@4.5.0/latin-800-normal.css');
+        @import url('https://cdn.jsdelivr.net/npm/fontsource-orbitron@4.5.0/latin-700-normal.css');
+        @import url('https://cdn.jsdelivr.net/npm/fontsource-orbitron@4.5.0/latin-900-normal.css');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --gold: #FFD700;
+            --gold-dark: #DAA520;
+            --gold-light: #FFF8DC;
+            --red-deep: #8B0000;
+            --red-primary: #B22222;
+            --red-bright: #DC143C;
+            --red-dark: #5C0A0A;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1a0000; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #FFD700, #DAA520); border-radius: 4px; }
+
+        .text-gold {
+            background: linear-gradient(135deg, #FFD700 0%, #FFF8DC 25%, #FFD700 50%, #DAA520 75%, #FFD700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .text-gold-shimmer {
+            background: linear-gradient(90deg, #FFD700, #FFF8DC, #FFD700, #DAA520, #FFD700);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer { to { background-position: 200% center; } }
+
+        .glow-gold { box-shadow: 0 0 20px rgba(255, 215, 0, 0.3), 0 0 40px rgba(255, 215, 0, 0.1); }
+        .glow-red { box-shadow: 0 0 20px rgba(220, 20, 60, 0.3), 0 0 40px rgba(220, 20, 60, 0.1); }
+
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+        @keyframes floatSlow { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-15px) rotate(3deg); } }
+        @keyframes pulse-gold { 0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.4); } 50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.8), 0 0 60px rgba(255, 215, 0, 0.3); } }
+        @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes coin-fall { 0% { transform: translateY(-100px) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+        @keyframes slide-up { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes scale-in { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+        @keyframes border-glow { 0%, 100% { border-color: rgba(255, 215, 0, 0.3); } 50% { border-color: rgba(255, 215, 0, 0.8); } }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        @keyframes banner-shine { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        .animate-float-slow { animation: floatSlow 4s ease-in-out infinite; }
+        .animate-pulse-gold { animation: pulse-gold 2s ease-in-out infinite; }
+        .animate-spin-slow { animation: spin-slow 20s linear infinite; }
+        .animate-slide-up { animation: slide-up 0.8s ease-out forwards; }
+        .animate-scale-in { animation: scale-in 0.6s ease-out forwards; }
+
+        .hero-bg {
+            background: radial-gradient(ellipse at center bottom, #8B0000 0%, #5C0A0A 30%, #1a0000 70%, #0a0000 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .coin-particle {
+            position: absolute;
+            width: 20px; height: 20px;
+            background: radial-gradient(circle, #FFD700, #DAA520);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: coin-fall linear infinite;
+        }
+
+        .nav-glass {
+            background: rgba(10, 0, 0, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .btn-cta {
+            background: linear-gradient(135deg, #FFD700 0%, #DAA520 50%, #FFD700 100%);
+            color: #1a0000;
+            font-weight: 800;
+            padding: 16px 48px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+        }
+
+        .btn-cta::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-cta:hover::before { left: 100%; }
+        .btn-cta:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 10px 40px rgba(255, 215, 0, 0.5); }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #FFD700;
+            color: #FFD700;
+            font-weight: 700;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-secondary:hover { background: #FFD700; color: #1a0000; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255, 215, 0, 0.3); }
+
+        .feature-card {
+            background: linear-gradient(145deg, rgba(139, 0, 0, 0.3), rgba(26, 0, 0, 0.8));
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            border-radius: 20px;
+            padding: 32px 24px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #FFD700, transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .feature-card:hover { transform: translateY(-8px); border-color: rgba(255, 215, 0, 0.4); box-shadow: 0 20px 60px rgba(255, 215, 0, 0.15); }
+        .feature-card:hover::before { opacity: 1; }
+
+        /* Promo Banner Card */
+        .promo-banner-card {
+            background: linear-gradient(145deg, #1a0a00, #0a0000);
+            border: 3px solid;
+            border-image: linear-gradient(135deg, #FFD700, #DAA520, #FFD700, #B8860B, #FFD700) 1;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+
+        .promo-banner-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            background-size: 200% 100%;
+            animation: banner-shine 4s linear infinite;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .promo-banner-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 20px 60px rgba(255, 215, 0, 0.25), 0 0 30px rgba(255, 215, 0, 0.15);
+        }
+
+        .promo-banner-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .promo-banner-card:hover .promo-banner-img {
+            transform: scale(1.05);
+        }
+
+        .promo-banner-info {
+            padding: 20px 24px;
+            background: linear-gradient(180deg, rgba(26, 10, 0, 0.95), rgba(10, 0, 0, 0.98));
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .promo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .badge-new { background: linear-gradient(135deg, #FFD700, #DAA520); color: #1a0000; }
+        .badge-hot { background: linear-gradient(135deg, #DC143C, #8B0000); color: #FFD700; }
+        .badge-vip { background: linear-gradient(135deg, #9333ea, #6b21a8); color: #fff; }
+        .badge-sport { background: linear-gradient(135deg, #16a34a, #166534); color: #fff; }
+        .badge-casino { background: linear-gradient(135deg, #ea580c, #9a3412); color: #fff; }
+
+        .btn-detail {
+            background: linear-gradient(135deg, #FFD700, #DAA520);
+            color: #1a0000;
+            font-weight: 800;
+            padding: 10px 28px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-detail::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-detail:hover::before { left: 100%; }
+        .btn-detail:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4); }
+
+        .stat-box {
+            background: linear-gradient(145deg, rgba(139, 0, 0, 0.3), rgba(10, 0, 0, 0.9));
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #FFD700, transparent);
+            opacity: 0.3;
+        }
+
+        .jackpot-display {
+            background: linear-gradient(145deg, rgba(139, 0, 0, 0.5), rgba(10, 0, 0, 0.95));
+            border: 2px solid rgba(255, 215, 0, 0.4);
+            border-radius: 20px;
+            padding: 32px 48px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .jackpot-display::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255, 215, 0, 0.1), transparent, rgba(255, 215, 0, 0.05), transparent);
+            animation: spin-slow 10s linear infinite;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(145deg, rgba(139, 0, 0, 0.2), rgba(10, 0, 0, 0.8));
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            border-radius: 16px;
+            padding: 28px;
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .marquee-track { display: flex; animation: marquee 30s linear infinite; }
+
+        .mobile-menu { transform: translateX(100%); transition: transform 0.3s ease; }
+        .mobile-menu.open { transform: translateX(0); }
+
+        .step-number {
+            width: 60px; height: 60px;
+            background: linear-gradient(135deg, #FFD700, #DAA520);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #1a0000;
+            font-family: 'Orbitron', sans-serif;
+            flex-shrink: 0;
+        }
+
+        .footer-bg {
+            background: linear-gradient(180deg, #0a0000 0%, #1a0000 100%);
+            border-top: 1px solid rgba(255, 215, 0, 0.15);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active { opacity: 1; pointer-events: all; }
+
+        .modal-content {
+            background: linear-gradient(145deg, #1a0a00, #0a0000);
+            border: 2px solid rgba(255, 215, 0, 0.4);
+            border-radius: 20px;
+            max-width: 560px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-content { transform: scale(1); }
+
+        /* Promo category tabs */
+        .tab-btn {
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            background: rgba(26, 0, 0, 0.6);
+            color: rgba(255, 215, 0, 0.6);
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #FFD700, #DAA520);
+            color: #1a0000;
+            border-color: #FFD700;
+            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .tab-btn:hover:not(.active) {
+            border-color: rgba(255, 215, 0, 0.5);
+            color: #FFD700;
+        }
+
+        @media (max-width: 768px) {
+            .btn-cta { padding: 14px 32px; font-size: 0.95rem; }
+            .jackpot-display { padding: 24px 20px; }
+            .promo-banner-img { height: 160px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Coin Particles -->
+    <div id="coinParticles" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+    <!-- Navigation -->
+    <nav class="nav-glass fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center shadow-lg">
+                        <span class="text-red-900 font-black text-sm md:text-base" style="font-family: 'Orbitron', sans-serif;">NG</span>
+                    </div>
+                    <div>
+                        <h1 class="text-lg md:text-xl font-bold text-gold-shimmer" style="font-family: 'Orbitron', sans-serif;">NarasiGaming</h1>
+                        <p class="text-[10px] md:text-xs text-yellow-200/60 -mt-1">Situs Kita Bersama</p>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#beranda" class="text-yellow-100/80 hover:text-yellow-400 transition-colors text-sm font-medium">Beranda</a>
+                    <a href="#fitur" class="text-yellow-100/80 hover:text-yellow-400 transition-colors text-sm font-medium">Fitur</a>
+                    <a href="#promo" class="text-yellow-100/80 hover:text-yellow-400 transition-colors text-sm font-medium">Promosi</a>
+                    <a href="#cara-main" class="text-yellow-100/80 hover:text-yellow-400 transition-colors text-sm font-medium">Cara Main</a>
+                    <a href="#testimoni" class="text-yellow-100/80 hover:text-yellow-400 transition-colors text-sm font-medium">Testimoni</a>
+                </div>
+
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="https://bana.red/linknarasi" target="_blank" rel="noopener" class="btn-secondary text-sm py-2 px-6">Masuk</a>
+                    <a href="https://bana.red/linknarasi" target="_blank" rel="noopener" class="btn-cta text-sm py-2 px-6">Daftar Sekarang</a>
+                </div>
+
+                <button class="md:hidden text-yellow-400 p-2" onclick="toggleMenu()">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="mobile-menu fixed top-0 right-0 w-72 h-full bg-gradient-to-b from-red-950 to-black z-50 p-6 md:hidden" id="mobileMenu">
+            <button class="text-yellow-400 mb-8" onclick="toggleMenu()">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+            <div class="flex flex-col gap-6">
+                <a href="#beranda" class="text-yellow-100 hover:text-yellow-400 text-lg font-medium" onclick="toggleMenu()">Beranda</a>
+                <a href="#fitur" class="text-yellow-100 hover:text-yellow-400 text-lg font-medium" onclick="toggleMenu()">Fitur</a>
+                <a href="#promo" class="text-yellow-100 hover:text-yellow-400 text-lg font-medium" onclick="toggleMenu()">Promosi</a>
+                <a href="#cara-main" class="text-yellow-100 hover:text-yellow-400 text-lg font-medium" onclick="toggleMenu()">Cara Main</a>
+                <a href="#testimoni" class="text-yellow-100 hover:text-yellow-400 text-lg font-medium" onclick="toggleMenu()">Testimoni</a>
+                <hr class="border-yellow-400/20">
+                <a href="https://bana.red/linknarasi" target="_blank" rel="noopener" class="btn-secondary w-full text-center">Masuk</a>
+                <a href="https://bana.red/linknarasi" target="_blank" rel="noopener" class="btn-cta w-full text-center">Daftar Sekarang</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero-bg min-h-screen flex items-center relative pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="animate-slide-up">
+                    <div class="inline-flex items-center gap-2 bg-red-900/50 border border-yellow-400/30 rounded-full px-4 py-2 mb-6">
+                        <span class="w-2 h-2 bg-yellow-400 rounded-full animate-pulse"></span>
+                        <span class="text-yellow-200 text-sm font-medium">🔥 Game Terpopuler 2025</span>
+                    </div>
+                    
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-black leading-tight mb-6">
+                        <span class="text-white">Rasakan Sensasi</span><br>
+                        <span class="text-gold-shimmer" style="font-family: 'Orbitron', sans-serif;">MAHJONG WAYS</span><br>
+                        <span class="text-white">Bersama</span>
+                        <span class="text-gold"> NarasiGaming</span>
+                    </h1>
+
+                    <p class="text-yellow-100/70 text-base md:text-lg mb-8 max-w-lg leading-relaxed">
+                        Kolaborasi eksklusif antara Mahjong Ways dan NarasiGaming menghadirkan pengalaman bermain slot paling menguntungkan. Raih kemenangan besar dengan RTP tertinggi dan fitur bonus melimpah!
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 mb-10">
+                        <a href="https://shortq.link/NARASI-ANTIRUNGKAD" target="_blank" rel="noopener" class="btn-cta animate-pulse-gold text-center"> Main Sekarang</a>
+                        <a href="https://shortq.link/NARASI-ANTIRUNGKAD" target="_blank" rel="noopener" class="btn-secondary text-center">📖 Pelajari Lebih Lanjut</a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="text-center">
+                            <div class="text-2xl md:text-3xl font-black text-gold" style="font-family: 'Orbitron', sans-serif;">96.8%</div>
+                            <div class="text-yellow-100/50 text-xs mt-1">RTP Rate</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl md:text-3xl font-black text-gold" style="font-family: 'Orbitron', sans-serif;">x500</div>
+                            <div class="text-yellow-100/50 text-xs mt-1">Max Win</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl md:text-3xl font-black text-gold" style="font-family: 'Orbitron', sans-serif;">24/7</div>
+                            <div class="text-yellow-100/50 text-xs mt-1">Live Support</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative animate-scale-in hidden lg:block">
+                    <div class="absolute inset-0 bg-gradient-to-t from-red-900/20 to-transparent rounded-3xl"></div>
+                    <img src="https://image.qwenlm.ai/public_source/4b01b893-8def-434e-96b8-c77dd9b93103/1bb8f035a-7eba-4964-b13d-888472061633.png" 
+                         alt="Mahjong Ways NarasiGaming" 
+                         class="w-full rounded-3xl shadow-2xl animate-float-slow glow-gold">
+                    
+                    <div class="absolute -top-4 -right-4 bg-gradient-to-r from-yellow-400 to-yellow-600 text-red-900 font-black px-4 py-2 rounded-full text-sm shadow-lg animate-float" style="font-family: 'Orbitron', sans-serif;">
+                        HOT 🔥
+                    </div>
+                    <div class="absolute -bottom-4 -left-4 bg-gradient-to-r from-red-600 to-red-800 text-yellow-300 font-bold px-4 py-2 rounded-full text-sm shadow-lg animate-float" style="animation-delay: 1s;">
+                        WIN BESAR! 
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#0a0000] to-transparent"></div>
+    </section>
+
+    <!-- Jackpot Ticker -->
+    <section class="relative z-10 -mt-8 mb-16">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="jackpot-display text-center">
+                <p class="text-yellow-200/70 text-sm uppercase tracking-widest mb-2 relative z-10"> Total Jackpot Terakumulasi</p>
+                <div class="text-4xl md:text-6xl font-black text-gold-shimmer relative z-10" style="font-family: 'Orbitron', sans-serif;" id="jackpotCounter">
+                    Rp 12.847.593.210
+                </div>
+                <p class="text-yellow-100/50 text-xs mt-3 relative z-10">Terus bertambah setiap detik — Jangan sampai kehabisan!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee Winners -->
+    <section class="mb-20 overflow-hidden">
+        <div class="bg-gradient-to-r from-red-950/50 via-red-900/30 to-red-950/50 border-y border-yellow-400/10 py-4">
+            <div class="marquee-track whitespace-nowrap">
+                <div class="flex items-center gap-8 px-4">
+                    <span class="text-yellow-200/80 text-sm">🏆 <strong>Budi***</strong> menang <strong class="text-yellow-400">Rp 45.2 Juta</strong> di Mahjong Ways 2</span>
+                    <span class="text-yellow-400/30">|</span>
+                    <span class="text-yellow-200/80 text-sm"> <strong>Siti***</strong> menang <strong class="text-yellow-400">Rp 128.7 Juta</strong> di Mahjong Ways 3</span>
+                    <span class="text-yellow-400/30">|</span>
+                    <span class="text-yellow-200/80 text-sm">🏆 <strong>Andi***</strong> menang <strong class="text-yellow-400">Rp 67.3 Juta</strong> di Mahjong Ways</span>
+                    <span class="text-yellow-400/30">|</span>
+                    <span class="text-yellow-200/80 text-sm">🏆 <strong>Dewi***</strong> menang <strong class="text-yellow-400">Rp 234.1 Juta</strong> di Mahjong Ways 2</span>
+                    <span class="text-yellow-400/30">|</span>
+                    <span class="text-yellow-200/80 text-sm">🏆 <strong>Rudi***</strong> menang <strong class="text-yellow-400">Rp 89.5 Juta</strong> di Mahjong Ways 3</span>
+                    <span class="text-yellow-400/30">|</span>
+                </div>
+                <div class="flex items-center gap-8 px-4">
+                    <span class="text-yellow-200/80 text-sm">🏆 <strong>Budi***</strong> menang <strong class="text-yellow-400">Rp 45.2 Juta</strong> di Mahjong Ways 2</span>
+                    <span class="text-yellow-400/30">|</span>
+                    <span class="text-yellow-200/80 text-sm">🏆 <strong>Siti***</strong> menang <strong class="text-yellow-400">Rp 128.7 Juta</strong> di Mahjong Ways 3</span>
+                    <span class="text-yellow-400/30">|</span>
+                    <span class="text-yellow-200/80 text-sm"> <strong>Andi***</strong> menang <strong class="text-yellow-400">Rp 67.3 Juta</strong> di Mahjong Ways</span>
+                    <span class="text-yellow-400/30">|</span>
+                    <span class="text-yellow-200/80 text-sm">🏆 <strong>Dewi***</strong> menang <strong class="text-yellow-400">Rp 234.1 Juta</strong> di Mahjong Ways 2</span>
+                    <span class="text-yellow-400/30">|</span>
+                    <span class="text-yellow-200/80 text-sm">🏆 <strong>Rudi***</strong> menang <strong class="text-yellow-400">Rp 89.5 Juta</strong> di Mahjong Ways 3</span>
+                    <span class="text-yellow-400/30">|</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="fitur" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="text-yellow-400 text-sm font-semibold uppercase tracking-widest">Keunggulan Kami</span>
+                <h2 class="text-3xl md:text-5xl font-black mt-3 mb-4">
+                    Mengapa Pilih <span class="text-gold-shimmer">NarasiGaming</span>?
+                </h2>
+                <p class="text-yellow-100/60 max-w-2xl mx-auto">
+                    Platform gaming terpercaya dengan teknologi terkini dan pengalaman bermain yang tak tertandingi
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="feature-card reveal">
+                    <div class="w-14 h-14 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-2xl flex items-center justify-center mb-5 text-2xl">🀄</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Game Mahjong Ways</h3>
+                    <p class="text-yellow-100/60 text-sm leading-relaxed">Koleksi lengkap Mahjong Ways 1, 2 & 3 dengan grafis memukau dan gameplay yang adiktif.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-2xl flex items-center justify-center mb-5 text-2xl">💰</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Jackpot Raksasa</h3>
+                    <p class="text-yellow-100/60 text-sm leading-relaxed">Progressive jackpot yang terus bertumbuh hingga miliaran rupiah. Satu spin bisa mengubah hidupmu!</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-2xl flex items-center justify-center mb-5 text-2xl">⚡</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Transaksi Cepat</h3>
+                    <p class="text-yellow-100/60 text-sm leading-relaxed">Deposit dan withdraw super cepat dalam hitungan detik. Support semua bank & e-wallet populer.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay: 0.3s;">
+                    <div class="w-14 h-14 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-2xl flex items-center justify-center mb-5 text-2xl">🛡️</div>
+                    <h3 class="text-xl font-bold text-white mb-3">100% Aman & Legal</h3>
+                    <p class="text-yellow-100/60 text-sm leading-relaxed">Lisensi resmi dengan enkripsi SSL 256-bit. Data dan dana Anda terjamin keamanannya.</p>
+                </div>
+            </div>
+
+            <div class="mt-16 reveal">
+                <div class="relative rounded-3xl overflow-hidden glow-gold">
+                    <img src="https://image.qwenlm.ai/public_source/4b01b893-8def-434e-96b8-c77dd9b93103/1bc9d1cfd-69b9-4f85-9b97-2740f4226148.png" 
+                         alt="Fitur Mahjong Ways" 
+                         class="w-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-8 left-8 right-8">
+                        <h3 class="text-2xl md:text-3xl font-black text-white mb-2">Fitur Spesial Mahjong Ways</h3>
+                        <p class="text-yellow-100/80">Wild Symbol • Free Spins • Multiplier hingga x10 • Jackpot Progressif</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- ============================================ -->
+    <!-- PROMOTIONS SECTION - REMAKE                  -->
+    <!-- ============================================ -->
+    <section id="promo" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 reveal">
+                <span class="text-yellow-400 text-sm font-semibold uppercase tracking-widest">🎁 Promo Eksklusif</span>
+                <h2 class="text-3xl md:text-5xl font-black mt-3 mb-4">
+                    Bonus <span class="text-gold-shimmer">Melimpah</span> Menanti Anda
+                </h2>
+                <p class="text-yellow-100/60 max-w-2xl mx-auto">
+                    Nikmati berbagai promosi menarik yang dirancang khusus untuk memaksimalkan kemenangan Anda di NarasiGaming
+                </p>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12 reveal">
+                <button class="tab-btn active" data-filter="all" onclick="filterPromo('all', this)">🎯 Semua Promo</button>
+                <button class="tab-btn" data-filter="slot" onclick="filterPromo('slot', this)">🎰 Slot</button>
+                <button class="tab-btn" data-filter="casino" onclick="filterPromo('casino', this)"> Casino</button>
+                <button class="tab-btn" data-filter="sport" onclick="filterPromo('sport', this)">⚽ Sportsbook</button>
+                <button class="tab-btn" data-filter="member" onclick="filterPromo('member', this)">👥 Member</button>
+            </div>
+
+            <!-- Promo Banners Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="promoGrid">
+
+                <!-- Promo 1: Extra Bonus 10K -->
+                <div class="promo-banner-card reveal" data-category="member">
+                    <div class="relative overflow-hidden">
+                        <img src="https://image.qwenlm.ai/public_source/4b01b893-8def-434e-96b8-c77dd9b93103/170aa04b4-fefb-9d58-bdb1-b30554b21520.png" 
+                             alt="Extra Bonus 10K NarasiGaming" 
+                             class="promo-banner-img">
+                        <div class="absolute top-4 left-4 z-10">
+                            <span class="promo-badge badge-new">✨ BARU</span>
+                        </div>
+                    </div>
+                    <div class="promo-banner-info">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex-1">
+                                <h3 class="text-lg font-bold text-white mb-1">Extra Bonus 10K</h3>
+                                <p class="text-yellow-100/60 text-xs leading-relaxed">Bonus tambahan Rp 10.000 otomatis masuk ke akun Anda setelah melakukan deposit pertama. Tanpa syarat turnover!</p>
+                            </div>
+                            <button class="btn-detail flex-shrink-0" onclick="openModal('extra10k')">Detail</button>
+                        </div>
+                        <div class="flex items-center gap-4 mt-4 pt-3 border-t border-yellow-400/10">
+                            <div class="flex items-center gap-1 text-xs text-yellow-200/70">
+                                <span>⏱️</span> Berlaku Selamanya
+                            </div>
+                            <div class="flex items-center gap-1 text-xs text-yellow-200/70">
+                                <span>🎯</span> Min. Deposit 20K
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Promo 2: Bonus Referral 2.5% -->
+                <div class="promo-banner-card reveal" data-category="member" style="transition-delay: 0.1s;">
+                    <div class="relative overflow-hidden">
+                        <img src="https://image.qwenlm.ai/public_source/4b01b893-8def-434e-96b8-c77dd9b93103/11243ec37-a854-975b-9ee3-59a38926baf9.png" 
+                             alt="Bonus Referral 2.5% NarasiGaming" 
+                             class="promo-banner-img">
+                        <div class="absolute top-4 left-4 z-10">
+                            <span class="promo-badge badge-hot">🔥 POPULER</span>
+                        </div>
+                    </div>
+                    <div class="promo-banner-info">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex-1">
+                                <h3 class="text-lg font-bold text-white mb-1">Bonus Referral 2.5%</h3>
+                                <p class="text-yellow-100/60 text-xs leading-relaxed">Ajak teman bergabung dan dapatkan 2.5% dari total turnover teman Anda. Semakin banyak referral, semakin besar bonus!</p>
+                            </div>
+                            <button class="btn-detail flex-shrink-0" onclick="openModal('referral')">Detail</button>
+                        </div>
+                        <div class="flex items-center gap-4 mt-4 pt-3 border-t border-yellow-400/10">
+                            <div class="flex items-center gap-1 text-xs text-yellow-200/70">
+                                <span>️</span> Unlimited Referral
+                            </div>
+                            <div class="flex items-center gap-1 text-xs text-yellow-200/70">
+                                <span>💰</span> Tanpa Batas Max
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Promo 3: Bonus Rollingan Slot 0.5% -->
+                <div class="promo-banner-card reveal" data-category="slot" style="transition-delay: 0.2s;">
+                    <div class="relative overflow-hidden">
+                        <img src="https://image.qwenlm.ai/public_source/4b01b893-8def-434e-96b8-c77dd9b93103/155d42627-a7e7-4624-8df2-a0a624f429af.png" 
+                             alt="Bonus Rollingan Slot 0.5% NarasiGaming" 
+                             class="promo-banner-img">
+                        <div class="absolute top-4 left-4 z-10">
+                            <span class="promo-badge badge-vip">👑 VIP SLOT</span>
+                        </div>
+                    </div>
+                    <div class="promo-banner-info">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex-1">
+                                <h3 class="text-lg font-bold text-white mb-1">Bonus Rollingan Slot 0.5%</h3>
+                                <p class="text-yellow-100/60 text-xs leading-relaxed">Dapatkan cashback rollingan hingga 0.5% dari total taruhan slot Anda setiap harinya. Otomatis credited!</p>
+                            </div>
+                            <button class="btn-detail flex-shrink-0" onclick="openModal('rollinganSlot')">Detail</button>
+                        </div>
+                        <div class="flex items-center gap-4 mt-4 pt-3 border-t border-yellow-400/10">
+                            <div class="flex items-center gap-1 text-xs text-yellow-200/70">
+                                <span>📅</span> Harian
+                            </div>
+                            <div class="flex items-center gap-1 text-xs text-yellow-200/70">
+                                <span>🎰</span> Semua Provider Slot
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Promo 4: Cashback Sport Book 15% -->
+                <div class="promo-banner-card reveal" data-category="sport" style="transition-delay: 0.1s;">
+                    <div class="relative overflow-hidden">
+                        <img src="https://image.qwenlm.ai/public_source/4b01b893-8def-434e-96b8-c77dd9b93103/1e3729c20-d5e6-4d41-8ec0-7f17e9942fe7.png" 
+                             alt="Cashback Sport Book 15% NarasiGaming" 
+                             class="promo-banner-img">
+                        <div class="absolute top-4 left-4 z-10">
+                            <span class="promo-badge badge-sport">⚽ SPORTS</span>
+                        </div>
+                    </div>
+                    <div class="promo-banner-info">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex-1">
+                                <h3 class="text-lg font-bold text-white mb-1">Cashback Sport Book 15%</h3>
+                                <p class="text-yellow-100/60 text-xs leading-relaxed">Cashback mingguan hingga 15% untuk semua taruhan sportsbook. Berlaku untuk semua jenis taruhan olahraga!</p>
+                            </div>
+                            <button class="btn-detail flex-shrink-0" onclick="openModal('sportbook')">Detail</button>
+                        </div>
+                        <div class="flex items-center gap-4 mt-4 pt-3 border-t border-yellow-400/10">
+                            <div class="flex items-center gap-1 text-xs text-yellow-200/70">
+                                <span>📆</span> Mingguan
+                            </div>
+                            <div class="flex items-center gap-1 text-xs text-yellow-200/70">
+                                <span>🏆</span> Semua Liga
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Promo 5: Bonus Rollingan Casino 0.8% -->
+                <div class="promo-banner-card reveal" data-category="casino" style="transition-delay: 0.2s;">
+                    <div class="relative overflow-hidden">
+                        <img src="https://image.qwenlm.ai/public_source/4b01b893-8def-434e-96b8-c77dd9b93103/119f7fcab-0792-41cd-b412-be2c416fe087.png" 
+                             alt="Bonus Rollingan Casino 0.8% NarasiGaming" 
+                             class="promo-banner-img">
+                        <div class="absolute top-4 left-4 z-10">
+                            <span class="promo-badge badge-casino"> CASINO</span>
+                        </div>
+                    </div>
+                    <div class="promo-banner-info">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex-1">
+                                <h3 class="text-lg font-bold text-white mb-1">Bonus Rollingan Casino 0.8%</h3>
+                                <p class="text-yellow-100/60 text-xs leading-relaxed">Nikmati cashback rollingan 0.8% dari total taruhan live casino Anda. Berlaku untuk semua game casino!</p>
+                            </div>
+                            <button class="btn-detail flex-shrink-0" onclick="openModal('rollinganCasino')">Detail</button>
+                        </div>
+                        <div class="flex items-center gap-4 mt-4 pt-3 border-t border-yellow-400/10">
+                            <div class="flex items-center gap-1 text-xs text-yellow-200/70">
+                                <span>📅</span> Harian
+                            </div>
+                            <div class="flex items-center gap-1 text-xs text-yellow-200/70">
+                                <span></span> Live Casino
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Promo 6: Bonus New Member 100% (extra) -->
+                <div class="promo-banner-card reveal" data-category="member" style="transition-delay: 0.3s;">
+                    <div class="relative overflow-hidden bg-gradient-to-br from-red-900 via-red-950 to-black flex items-center justify-center promo-banner-img" style="height: 220px;">
+                        <div class="text-center px-6">
+                            <div class="text-7xl mb-3"></div>
+                            <div class="text-yellow-400 font-black text-2xl" style="font-family: 'Orbitron', sans-serif;">MAHJONG WAYS</div>
+                            <div class="text-yellow-200/80 text-sm mt-2">Khusus Member Baru</div>
+                        </div>
+                        <div class="absolute top-4 left-4 z-10">
+                            <span class="promo-badge badge-hot">🔥 HOT</span>
+                        </div>
+                    </div>
+                    <div class="promo-banner-info">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex-1">
+                                <h3 class="text-lg font-bold text-white mb-1">Bonus New Member 100%</h3>
+                                <p class="text-yellow-100/60 text-xs leading-relaxed">Bonus 100% untuk deposit pertama hingga Rp 5 Juta. Khusus bermain Mahjong Ways di NarasiGaming!</p>
+                            </div>
+                            <button class="btn-detail flex-shrink-0" onclick="openModal('newMember')">Detail</button>
+                        </div>
+                        <div class="flex items-center gap-4 mt-4 pt-3 border-t border-yellow-400/10">
+                            <div class="flex items-center gap-1 text-xs text-yellow-200/70">
+                                <span></span> Member Baru
+                            </div>
+                            <div class="flex items-center gap-1 text-xs text-yellow-200/70">
+                                <span>💎</span> Max 5 Juta
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom CTA -->
+            <div class="text-center mt-14 reveal">
+                <p class="text-yellow-100/50 text-sm mb-4"> Semua bonus dapat diklaim langsung melalui halaman promosi atau hubungi CS kami</p>
+                <a href="https://shortq.link/NARASI-ANTIRUNGKAD" target="_blank" rel="noopener" class="btn-cta text-lg px-12 py-4 animate-pulse-gold inline-block">🎁 Klaim Semua Bonus Sekarang</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- MODAL DETAIL PROMOSI                         -->
+    <!-- ============================================ -->
+    <div class="modal-overlay" id="promoModal" onclick="closeModalOutside(event)">
+        <div class="modal-content">
+            <div class="relative">
+                <img id="modalImage" src="" alt="" class="w-full h-48 object-cover rounded-t-[18px]">
+                <button onclick="closeModal()" class="absolute top-3 right-3 w-8 h-8 bg-black/70 hover:bg-red-600 rounded-full flex items-center justify-center text-white transition-colors z-10">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+                <div class="absolute bottom-3 left-4 z-10">
+                    <span id="modalBadge" class="promo-badge badge-new"></span>
+                </div>
+            </div>
+            <div class="p-6">
+                <h3 id="modalTitle" class="text-2xl font-black text-gold-shimmer mb-3" style="font-family: 'Orbitron', sans-serif;"></h3>
+                <p id="modalDesc" class="text-yellow-100/80 text-sm leading-relaxed mb-5"></p>
+                
+                <div class="space-y-3 mb-6">
+                    <div class="flex items-start gap-3 p-3 bg-red-950/40 rounded-lg border border-yellow-400/10">
+                        <span class="text-yellow-400 text-lg"></span>
+                        <div>
+                            <div class="text-yellow-200 font-semibold text-sm">Syarat & Ketentuan</div>
+                            <div id="modalTerms" class="text-yellow-100/60 text-xs mt-1"></div>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 p-3 bg-red-950/40 rounded-lg border border-yellow-400/10">
+                        <span class="text-yellow-400 text-lg">⏰</span>
+                        <div>
+                            <div class="text-yellow-200 font-semibold text-sm">Periode Berlaku</div>
+                            <div id="modalPeriod" class="text-yellow-100/60 text-xs mt-1"></div>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 p-3 bg-red-950/40 rounded-lg border border-yellow-400/10">
+                        <span class="text-yellow-400 text-lg"></span>
+                        <div>
+                            <div class="text-yellow-200 font-semibold text-sm">Cara Klaim</div>
+                            <div id="modalClaim" class="text-yellow-100/60 text-xs mt-1"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="https://shortq.link/NARASI-ANTIRUNGKAD" target="_blank" rel="noopener" class="btn-cta w-full py-3 block text-center"> Klaim Bonus Sekarang</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- How to Play Section -->
+    <section id="cara-main" class="py-20 relative bg-gradient-to-b from-transparent via-red-950/20 to-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="text-yellow-400 text-sm font-semibold uppercase tracking-widest">Panduan Bermain</span>
+                <h2 class="text-3xl md:text-5xl font-black mt-3 mb-4">
+                    Cara Main <span class="text-gold-shimmer">Mahjong Ways</span>
+                </h2>
+                <p class="text-yellow-100/60 max-w-2xl mx-auto">
+                    Hanya 4 langkah mudah untuk mulai meraih kemenangan besar Anda
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="reveal text-center">
+                    <div class="step-number mx-auto mb-6 animate-pulse-gold">1</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Daftar Akun</h3>
+                    <p class="text-yellow-100/60 text-sm">Buat akun NarasiGaming dalam 30 detik. Gratis dan tanpa ribet!</p>
+                </div>
+                <div class="reveal text-center" style="transition-delay: 0.15s;">
+                    <div class="step-number mx-auto mb-6 animate-pulse-gold" style="animation-delay: 0.5s;">2</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Deposit QRIS</h3>
+                    <p class="text-yellow-100/60 text-sm">Isi saldo minimal Rp 10.000 via bank transfer atau e-wallet favorit Anda dengan metode transasksi QRIS tanpa Potongan!.</p>
+                </div>
+                <div class="reveal text-center" style="transition-delay: 0.3s;">
+                    <div class="step-number mx-auto mb-6 animate-pulse-gold" style="animation-delay: 1s;">3</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Pilih Game</h3>
+                    <p class="text-yellow-100/60 text-sm">Buka Mahjong Ways 1, 2, atau 3. Atur taruhan sesuai budget Anda.</p>
+                </div>
+                <div class="reveal text-center" style="transition-delay: 0.45s;">
+                    <div class="step-number mx-auto mb-6 animate-pulse-gold" style="animation-delay: 1.5s;">4</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Menang Besar! 🎉</h3>
+                    <p class="text-yellow-100/60 text-sm">Spin dan raih kemenangan. Withdraw kapan saja tanpa batas!</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-12 reveal">
+                <a href="https://shortq.link/NARASI-ANTIRUNGKAD" target="_blank" rel="noopener" class="btn-cta text-lg px-12 py-4 inline-block">🎰 Mulai Bermain Sekarang</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- Stats Section -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="stat-box reveal">
+                    <div class="text-3xl md:text-4xl font-black text-gold mb-2" style="font-family: 'Orbitron', sans-serif;">500K+</div>
+                    <div class="text-yellow-100/60 text-sm">Member Aktif</div>
+                </div>
+                <div class="stat-box reveal" style="transition-delay: 0.1s;">
+                    <div class="text-3xl md:text-4xl font-black text-gold mb-2" style="font-family: 'Orbitron', sans-serif;">Rp 89M</div>
+                    <div class="text-yellow-100/60 text-sm">Total Kemenangan Hari Ini</div>
+                </div>
+                <div class="stat-box reveal" style="transition-delay: 0.2s;">
+                    <div class="text-3xl md:text-4xl font-black text-gold mb-2" style="font-family: 'Orbitron', sans-serif;">99.9%</div>
+                    <div class="text-yellow-100/60 text-sm">Uptime Server</div>
+                </div>
+                <div class="stat-box reveal" style="transition-delay: 0.3s;">
+                    <div class="text-3xl md:text-4xl font-black text-gold mb-2" style="font-family: 'Orbitron', sans-serif;">&lt;30s</div>
+                    <div class="text-yellow-100/60 text-sm">Proses Withdraw</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimoni" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="text-yellow-400 text-sm font-semibold uppercase tracking-widest">Testimoni Pemain</span>
+                <h2 class="text-3xl md:text-5xl font-black mt-3 mb-4">
+                    Kata Mereka Tentang <span class="text-gold-shimmer">NarasiGaming</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="testimonial-card reveal">
+                    <div class="flex items-center gap-1 mb-4"><span class="text-yellow-400">★★★★★</span></div>
+                    <p class="text-yellow-100/80 text-sm mb-6 leading-relaxed">"Gila sih, pertama kali main Mahjong Ways di NarasiGaming langsung dapet jackpot 45 juta! Proses withdraw juga cepet banget, gak sampai 1 menit udah masuk rekening."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center text-red-900 font-bold text-sm">B</div>
+                        <div>
+                            <div class="text-white font-semibold text-sm">Budi S.</div>
+                            <div class="text-yellow-100/40 text-xs">Member sejak 2024</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal" style="transition-delay: 0.1s;">
+                    <div class="flex items-center gap-1 mb-4"><span class="text-yellow-400">★★★★★</span></div>
+                    <p class="text-yellow-100/80 text-sm mb-6 leading-relaxed">"Udah coba banyak situs, tapi NarasiGaming yang paling oke. Bonusnya gede, CS-nya ramah 24 jam, dan game Mahjong Ways-nya sering banget kasih free spins!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center text-red-900 font-bold text-sm">S</div>
+                        <div>
+                            <div class="text-white font-semibold text-sm">Siti R.</div>
+                            <div class="text-yellow-100/40 text-xs">Member sejak 2023</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal" style="transition-delay: 0.2s;">
+                    <div class="flex items-center gap-1 mb-4"><span class="text-yellow-400">★★★★★</span></div>
+                    <p class="text-yellow-100/80 text-sm mb-6 leading-relaxed">"RTP-nya beneran tinggi! Saya main Mahjong Ways 1 dan konsisten profit setiap minggu. NarasiGaming emang situs terbaik untuk slot mahjong!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center text-red-900 font-bold text-sm">A</div>
+                        <div>
+                            <div class="text-white font-semibold text-sm">Broto partoto.</div>
+                            <div class="text-yellow-100/40 text-xs">Member sejak 2024</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-red-950 via-red-900 to-red-950"></div>
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-10 left-10 text-8xl animate-float">🀄</div>
+            <div class="absolute top-20 right-20 text-6xl animate-float" style="animation-delay: 1s;">🎰</div>
+            <div class="absolute bottom-10 left-1/4 text-7xl animate-float" style="animation-delay: 2s;">🏆</div>
+            <div class="absolute bottom-20 right-1/3 text-5xl animate-float" style="animation-delay: 0.5s;">✨</div>
+        </div>
+        
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10 reveal">
+            <h2 class="text-3xl md:text-5xl lg:text-6xl font-black mb-6">
+                <span class="text-white">Siap Meraih</span><br>
+                <span class="text-gold-shimmer">Kemenangan Besar?</span>
+            </h2>
+            <p class="text-yellow-100/70 text-lg mb-10 max-w-2xl mx-auto">
+                Bergabung dengan jutaan pemain lainnya yang sudah merasakan sensasi Mahjong Ways di NarasiGaming. Daftar sekarang dan klaim bonus eksklusif Anda!
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="https://shortq.link/NARASI-ANTIRUNGKAD" target="_blank" rel="noopener" class="btn-cta text-lg px-12 py-4 animate-pulse-gold inline-block">🎰 Daftar & Main Sekarang</a>
+                <a href="https://shortq.link/ZeandraCsNarasi" target="_blank" rel="noopener" class="btn-secondary text-lg px-12 py-4 inline-block">💬 Hubungi CS Kami</a>
+            </div>
+            <p class="text-yellow-100/40 text-xs mt-6"> 100% Aman & Terpercaya • Lisensi Resmi • Support 24/7</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-bg py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center">
+                            <span class="text-red-900 font-black text-sm" style="font-family: 'Orbitron', sans-serif;">NG</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gold-shimmer" style="font-family: 'Orbitron', sans-serif;">NarasiGaming</h3>
+                            <p class="text-[10px] text-yellow-200/50">Situs Kita Bersama</p>
+                        </div>
+                    </div>
+                    <p class="text-yellow-100/50 text-sm leading-relaxed">Platform gaming online terpercaya yang menghadirkan pengalaman bermain Mahjong Ways terbaik dengan keamanan dan kenyamanan terjamin.</p>
+                </div>
+                <div>
+                    <h4 class="text-yellow-400 font-bold mb-4">Menu Cepat</h4>
+                    <ul class="space-y-2">
+                        <li><a href="https://shortq.link/NARASI-ANTIRUNGKAD" target="_blank" rel="noopener" class="text-yellow-100/60 hover:text-yellow-400 text-sm transition-colors">Beranda</a></li>
+                        <li><a href="https://shortq.link/NARASI-ANTIRUNGKAD" target="_blank" rel="noopener" class="text-yellow-100/60 hover:text-yellow-400 text-sm transition-colors">Tentang Kami</a></li>
+                        <li><a href="https://shortq.link/NARASI-ANTIRUNGKAD" target="_blank" rel="noopener" class="text-yellow-100/60 hover:text-yellow-400 text-sm transition-colors">Promosi</a></li>
+                        <li><a href="https://shortq.link/ZeandraCsNarasi" target="_blank" rel="noopener" class="text-yellow-100/60 hover:text-yellow-400 text-sm transition-colors">Hubungi Kami</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-yellow-400 font-bold mb-4">Game Populer</h4>
+                    <ul class="space-y-2">
+                        <li><a href="https://shortq.link/NARASI-ANTIRUNGKAD" target="_blank" rel="noopener" class="text-yellow-100/60 hover:text-yellow-400 text-sm transition-colors">Mahjong Ways 1</a></li>
+                        <li><a href="https://shortq.link/NARASI-ANTIRUNGKAD" target="_blank" rel="noopener" class="text-yellow-100/60 hover:text-yellow-400 text-sm transition-colors">Mahjong Ways 2</a></li>
+                        <li><a href="https://shortq.link/NARASI-ANTIRUNGKAD" target="_blank" rel="noopener" class="text-yellow-100/60 hover:text-yellow-400 text-sm transition-colors">Mahjong Ways 3</a></li>
+                        <li><a href="https://shortq.link/NARASI-ANTIRUNGKAD" target="_blank" rel="noopener" class="text-yellow-100/60 hover:text-yellow-400 text-sm transition-colors">Mahjong Ways Pro</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-yellow-400 font-bold mb-4">Hubungi Kami</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-2 text-yellow-100/60 text-sm"><span></span> Live Chat 24/7</li>
+                        <li class="flex items-center gap-2 text-yellow-100/60 text-sm"><span>📱</span> WhatsApp: 0831-3190-0923</li>
+                        <li class="flex items-center gap-2 text-yellow-100/60 text-sm"><span>📧</span> cs@narasigaming.com</li>
+                        <li class="flex items-center gap-2 text-yellow-100/60 text-sm"><span>📱</span> Telegram: @NarasiGaming</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-yellow-400/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-yellow-100/40 text-xs text-center md:text-left">© 2025 NarasiGaming. Menangkan Jackpot Tanpa Batas!. Salam Jackpot & Withdraw Selalu</p>
+                <div class="flex items-center gap-4">
+                    <span class="text-yellow-100/30 text-xs">🔒 Resmi & Terpercaya</span>
+                    <span class="text-yellow-100/30 text-xs">✓ Terverifikasi</span>
+                    <span class="text-yellow-100/30 text-xs">🛡️ Fair Play</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('mobileMenu').classList.toggle('open');
+        }
+
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 100) {
+                navbar.style.background = 'rgba(10, 0, 0, 0.95)';
+                navbar.style.boxShadow = '0 4px 30px rgba(255, 215, 0, 0.1)';
+            } else {
+                navbar.style.background = 'rgba(10, 0, 0, 0.85)';
+                navbar.style.boxShadow = 'none';
+            }
+            lastScroll = currentScroll;
+        });
+
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        let jackpotValue = 12847593210;
+        const jackpotEl = document.getElementById('jackpotCounter');
+        function updateJackpot() {
+            jackpotValue += Math.floor(Math.random() * 50000) + 10000;
+            jackpotEl.textContent = 'Rp ' + jackpotValue.toLocaleString('id-ID');
+        }
+        setInterval(updateJackpot, 2000);
+
+        function createCoinParticles() {
+            const container = document.getElementById('coinParticles');
+            for (let i = 0; i < 15; i++) {
+                const coin = document.createElement('div');
+                coin.className = 'coin-particle';
+                coin.style.left = Math.random() * 100 + '%';
+                coin.style.animationDuration = (Math.random() * 8 + 6) + 's';
+                coin.style.animationDelay = (Math.random() * 10) + 's';
+                const size = Math.random() * 15 + 10;
+                coin.style.width = size + 'px';
+                coin.style.height = size + 'px';
+                coin.style.opacity = Math.random() * 0.4 + 0.1;
+                container.appendChild(coin);
+            }
+        }
+        createCoinParticles();
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // ============================================
+        // PROMO FILTER & MODAL
+        // ============================================
+        function filterPromo(category, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const cards = document.querySelectorAll('.promo-banner-card');
+            cards.forEach((card, idx) => {
+                const cat = card.getAttribute('data-category');
+                if (category === 'all' || cat === category) {
+                    card.style.display = 'block';
+                    card.style.animation = `scale-in 0.5s ease ${idx * 0.08}s both`;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        const promoData = {
+            extra10k: {
+                image: 'https://image.qwenlm.ai/public_source/4b01b893-8def-434e-96b8-c77dd9b93103/170aa04b4-fefb-9d58-bdb1-b30554b21520.png',
+                badge: '✨ BARU',
+                badgeClass: 'badge-new',
+                title: 'Extra Bonus 10K',
+                desc: 'Dapatkan bonus tambahan senilai Rp 10.000 bisa diclaim langsung dan masuk saldo akun Anda setelah melakukan deposit 3x dengan total Deposit Rp.250.000. Bonus ini dapat langsung digunakan untuk bermain semua game slot termasuk Mahjong Ways tanpa syarat turnover yang memberatkan. Cocok untuk member baru yang ingin mencoba peruntungan!',
+                terms: 'Berlaku untuk seluruh pemain • Syarat Total Deposit Rp 250.000 (contoh: 100Rb + 100Rb + 50Rb) • Bonus otomatis credited • Tidak ada syarat turnover • Berlaku untuk semua game slot',
+                period: 'Berlaku selamanya • Tanpa batas waktu klaim • 24 jam sehari 7 hari seminggu',
+                claim: '1. Daftar akun NarasiGaming\n2. Lakukan deposit minimal Rp 20.000\n3. Bonus 10K otomatis masuk ke saldo\n4. Langsung bisa dimainkan!'
+            },
+            referral: {
+                image: 'https://image.qwenlm.ai/public_source/4b01b893-8def-434e-96b8-c77dd9b93103/11243ec37-a854-975b-9ee3-59a38926baf9.png',
+                badge: '🔥 POPULER',
+                badgeClass: 'badge-hot',
+                title: 'Bonus Referral 2.5%',
+                desc: 'Program referral terbaik di kelasnya! Ajak teman, rekan, atau siapa saja untuk bergabung di NarasiGaming dan dapatkan 2.5% dari total turnover mereka. Bonus ini berlaku seumur hidup selama teman Anda tetap aktif bermain. Semakin banyak referral, semakin besar penghasilan pasif Anda!',
+                terms: '2.5% dari total turnover referral • Berlaku seumur hidup • Tanpa batas maksimal bonus • Referral harus deposit & bermain aktif • Bonus credited setiap minggu',
+                period: 'Berlaku selamanya • Bonus dihitung & credited setiap tanggal 1 • Tanpa batas waktu',
+                claim: '1. Dapatkan kode referral unik Anda\n2. Bagikan ke teman/kerabat\n3. Teman daftar menggunakan kode Anda\n4. Bonus 2.5% otomatis masuk setiap bulannya'
+            },
+            rollinganSlot: {
+                image: 'https://image.qwenlm.ai/public_source/4b01b893-8def-434e-96b8-c77dd9b93103/155d42627-a7e7-4624-8df2-a0a624f429af.png',
+                badge: ' VIP SLOT',
+                badgeClass: 'badge-vip',
+                title: 'Bonus Rollingan Slot 0.5%',
+                desc: 'Nikmati cashback rollingan Mingguan 0.5% dari total betting slot Anda. Berlaku untuk semua provider slot ternama seperti PG Soft, Pragmatic Play, Habanero, dan lainnya. Bonus otomatis setiap minggunya tanpa perlu klaim manual. Semakin banyak Anda bermain, semakin besar cashback yang didapat!',
+                terms: '0.5% dari total taruhan slot • Berlaku semua provider • Min. total taruhan Rp 100.000 • Bonus credited otomatis • Tanpa syarat withdraw',
+                period: 'Periode Akumulasi Mingguan • Senin 00:00 - Minggu 00:00 WIB • Berlaku selamanya',
+                claim: '1. Mainkan game slot favorit Anda\n2. Total taruhan minimal Rp 100.000/hari\n3. Bonus 0.5% otomatis masuk ke akun\n4. Bisa langsung WITHDRAW!'
+            },
+            sportbook: {
+                image: 'https://image.qwenlm.ai/public_source/4b01b893-8def-434e-96b8-c77dd9b93103/1e3729c20-d5e6-4d41-8ec0-7f17e9942fe7.png',
+                badge: ' SPORTS',
+                badgeClass: 'badge-sport',
+                title: 'Cashback Sport Book 15%',
+                desc: 'Cashback mingguan hingga 15% untuk semua taruhan sportsbook. Berlaku untuk semua jenis taruhan olahraga termasuk sepak bola, basket, tennis, esports, dan lainnya. Dapatkan kembali sebagian dari taruhan Anda setiap minggu, menang atau kalah tetap dapat cashback!',
+                terms: 'Hingga 15% cashback mingguan • Berlaku semua jenis taruhan olahraga • Min. total taruhan Rp 250.000/minggu • Credited setiap Senin • Max cashback Rp 10 Juta',
+                period: 'Dihitung per minggu (Senin-Minggu) • Credited setiap hari Senin pukul 12:00 WIB',
+                claim: '1. Pasang taruhan di Sportsbook\n2. Total taruhan minimal Rp 250.000/minggu\n3. Cashback 15% otomatis dihitung\n4. Bonus masuk setiap hari Senin'
+            },
+            rollinganCasino: {
+                image: 'https://image.qwenlm.ai/public_source/4b01b893-8def-434e-96b8-c77dd9b93103/119f7fcab-0792-41cd-b412-be2c416fe087.png',
+                badge: '🃏 CASINO',
+                badgeClass: 'badge-casino',
+                title: 'Bonus Rollingan Casino 0.8%',
+                desc: 'Cashback rollingan harian 0.8% dari total taruhan live casino Anda. Berlaku untuk semua game casino termasuk Baccarat, Roulette, Blackjack, Sic Bo, dan Dragon Tiger. Bonus dihitung otomatis dan credited setiap hari tanpa ribet!',
+                terms: '0.8% dari total taruhan casino • Berlaku semua game live casino • Min. total taruhan Rp 500.000/hari • Bonus credited otomatis • Tanpa syarat turnover',
+                period: 'Dihitung setiap hari • Credited pukul 00:00 WIB • Berlaku selamanya',
+                claim: '1. Mainkan game Live Casino favorit\n2. Total taruhan minimal Rp 500.000/hari\n3. Bonus 0.8% otomatis credited\n4. Langsung bisa digunakan atau diwithdraw'
+            },
+            newMember: {
+                image: '',
+                badge: '🔥 HOT',
+                badgeClass: 'badge-hot',
+                title: 'Bonus New Member 15%',
+                desc: 'Bonus spesial 15% untuk deposit pertama Anda di NarasiGaming, khusus untuk bermain Mahjong Ways! Dapatkan hingga Rp 5 Juta bonus tambahan yang bisa langsung digunakan untuk spin. Kesempatan emas untuk member baru yang ingin memaksimalkan modal bermain!',
+                terms: '100% dari deposit pertama • Maksimum bonus Rp 5.000.000 • Khusus game Mahjong Ways • Syarat turnover 5x • Min. deposit Rp 10.000',
+                period: 'Hanya untuk deposit pertama • Berlaku 7 hari setelah registrasi • Periode terbatas',
+                claim: '1. Daftar akun baru NarasiGaming\n2. Deposit minimal Rp 10.000\n3. Hubungi CS untuk aktivasi bonus\n4. Bonus 15% langsung credited!'
+            }
+        };
+
+        function openModal(id) {
+            const data = promoData[id];
+            if (!data) return;
+            document.getElementById('modalImage').src = data.image;
+            document.getElementById('modalImage').style.display = data.image ? 'block' : 'none';
+            document.getElementById('modalBadge').textContent = data.badge;
+            document.getElementById('modalBadge').className = 'promo-badge ' + data.badgeClass;
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalDesc').textContent = data.desc;
+            document.getElementById('modalTerms').textContent = data.terms;
+            document.getElementById('modalPeriod').textContent = data.period;
+            document.getElementById('modalClaim').textContent = data.claim;
+            document.getElementById('promoModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('promoModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function closeModalOutside(e) {
+            if (e.target === document.getElementById('promoModal')) closeModal();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
+
